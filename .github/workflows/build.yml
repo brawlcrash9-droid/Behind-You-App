@@ -1,1 +1,22 @@
-
+name: Build APK
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installa dipendenze
+        run: |
+          sudo apt update
+          sudo apt install -y python3-pip libtool autoconf automake
+          pip install buildozer cython==0.29.36
+      - name: Build APK
+        run: |
+          echo y | buildozer android debug
+      - name: Carica APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BehindYou-APK
+          path: bin/*.apk
